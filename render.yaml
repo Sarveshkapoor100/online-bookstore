@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: booknest-backend
+    env: python
+    buildCommand: "./backend/build.sh"
+    startCommand: "cd backend && gunicorn 'app:create_app()'"
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: MONGO_URI
+        sync: false # User must provide this in the Render dashboard
+      - key: CLOUDINARY_URL
+        sync: false
+
+  - type: web
+    name: booknest-frontend
+    env: static
+    buildCommand: "cd frontend && npm install && npm run build"
+    staticPublishPath: "./frontend/dist"
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: booknest-backend
+          envVarKey: RENDER_EXTERNAL_URL
