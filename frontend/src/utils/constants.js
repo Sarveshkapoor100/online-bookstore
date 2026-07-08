@@ -1,5 +1,9 @@
 // API base URL from environment variable
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+let baseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
+if (baseUrl.startsWith('http') && !baseUrl.endsWith('/api')) {
+  baseUrl = baseUrl.replace(/\/$/, '') + '/api';
+}
+export const API_BASE_URL = baseUrl;
 
 // Order status labels and colors
 export const ORDER_STATUS = {
