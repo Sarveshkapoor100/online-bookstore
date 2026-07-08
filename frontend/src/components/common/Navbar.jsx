@@ -10,6 +10,17 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdown, setProfileDropdown] = useState(false);
 
+  const handleScroll = (id) => {
+    if (window.location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const handleLogout = () => {
     logout();
     setProfileDropdown(false);
@@ -38,15 +49,28 @@ export default function Navbar() {
             <Link to="/books" className="px-3 py-2 rounded-lg text-sm font-medium text-surface-600 hover:text-primary-600 hover:bg-primary-50 transition-colors" id="nav-books">
               Browse Books
             </Link>
+            <button onClick={() => handleScroll('categories')} className="px-3 py-2 rounded-lg text-sm font-medium text-surface-600 hover:text-primary-600 hover:bg-primary-50 transition-colors">
+              Categories
+            </button>
+            <button onClick={() => handleScroll('about')} className="px-3 py-2 rounded-lg text-sm font-medium text-surface-600 hover:text-primary-600 hover:bg-primary-50 transition-colors">
+              About Us
+            </button>
             {isAdmin && (
-              <Link to="/admin" className="px-3 py-2 rounded-lg text-sm font-medium text-surface-600 hover:text-primary-600 hover:bg-primary-50 transition-colors" id="nav-admin">
-                Admin Panel
+              <Link to="/admin" className="px-3 py-2 rounded-lg text-sm font-bold text-accent-600 hover:text-accent-700 hover:bg-accent-50 transition-colors" id="nav-admin">
+                Admin Dashboard
               </Link>
             )}
           </div>
 
           {/* Right Section */}
           <div className="flex items-center gap-3">
+            {!isAuthenticated && (
+              <Link to="/admin" className="hidden sm:flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-accent-600 bg-accent-50 border border-accent-200 rounded-lg hover:bg-accent-100 transition-colors">
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                Admin Portal
+              </Link>
+            )}
+
             {/* Cart */}
             {isAuthenticated && !isAdmin && (
               <Link to="/cart" className="relative p-2 rounded-lg text-surface-600 hover:text-primary-600 hover:bg-primary-50 transition-colors" id="nav-cart">

@@ -1,5 +1,5 @@
 // API base URL from environment variable
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 // Order status labels and colors
 export const ORDER_STATUS = {

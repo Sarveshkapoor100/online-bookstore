@@ -29,7 +29,10 @@ export default function RegisterPage() {
     }
     setLoading(true);
     try {
-      await register({ name: formData.name, email: formData.email, password: formData.password, phone: formData.phone });
+      const payload = { name: formData.name, email: formData.email, password: formData.password };
+      if (formData.phone) payload.phone = formData.phone;
+      
+      await register(payload);
       navigate('/');
     } catch (err) {
       setError(getErrorMessage(err));

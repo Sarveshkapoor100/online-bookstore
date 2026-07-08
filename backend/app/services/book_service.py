@@ -42,13 +42,13 @@ def get_books(params):
 
     # Sort
     sort_map = {
-        'newest': [('created_at', -1)],
-        'price_asc': [('price', 1)],
-        'price_desc': [('price', -1)],
-        'title_asc': [('title', 1)],
-        'title_desc': [('title', -1)],
+        'newest': [('created_at', -1), ('_id', -1)],
+        'price_asc': [('price', 1), ('_id', 1)],
+        'price_desc': [('price', -1), ('_id', -1)],
+        'title_asc': [('title', 1), ('_id', 1)],
+        'title_desc': [('title', -1), ('_id', -1)],
     }
-    sort = sort_map.get(params.get('sort', 'newest'), [('created_at', -1)])
+    sort = sort_map.get(params.get('sort', 'newest'), [('created_at', -1), ('_id', -1)])
 
     # Execute query
     total = db.books.count_documents(query)
