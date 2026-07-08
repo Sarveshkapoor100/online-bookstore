@@ -1,29 +1,25 @@
 # Flask
-Flask==3.1.*
-flask-cors==5.*
-flask-jwt-extended==4.*
-gunicorn==21.*
+Flask
+flask-cors
+flask-jwt-extended
+gunicorn
 
 # Database
-pymongo==4.*
+pymongo
 pymongo[srv]
 
 # Security
-bcrypt==4.*
+bcrypt
 
 # Image Upload
-cloudinary==1.*
+cloudinary
 
 # Validation
-marshmallow==3.*
+marshmallow
 
 # Environment
-python-dotenv==1.*
+python-dotenv
 
 # Testing
-pytest==8.*
-pytest-flask==1.*
-mongomock==4.*
-
-# Production Server
-gunicorn==23.*
+pytest
+pytest-flask
