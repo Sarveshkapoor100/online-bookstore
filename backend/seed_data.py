@@ -398,7 +398,7 @@ def seed_database():
             db.users.insert_one({
                 "name": "Admin User",
                 "email": admin_email,
-                "password": bcrypt.hashpw(b"admin123", bcrypt.gensalt()),
+                "password": bcrypt.hashpw(b"admin1", bcrypt.gensalt()),
                 "phone": "1234567890",
                 "role": "admin",
                 "created_at": None
