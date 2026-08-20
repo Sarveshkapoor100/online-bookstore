@@ -191,6 +191,20 @@ def get_dashboard_stats():
         order['user'] = serialize_doc(user) if user else None
         recent_orders.append(serialize_doc(order))
 
+    # Stock alerts: books with low or zero stock
+    low_stock_books = list(
+        db.books.find(
+            {'stock': {'$lte': 5}},
+            {'title': 1, 'author': 1, 'stock': 1, 'cover_image_url': 1}
+        ).sort('stock', 1)
+    )
+    stock_alerts = []
+    for book in low_stock_books:
+        stock_alerts.append({
+            **serialize_doc(book),
+            'alert_type': 'out_of_stock' if book['stock'] == 0 else 'low_stock'
+        })
+
     return {
         'total_books': total_books,
         'total_users': total_users,
@@ -198,4 +212,5 @@ def get_dashboard_stats():
         'total_revenue': round(total_revenue, 2),
         'order_status_counts': order_status_counts,
         'recent_orders': recent_orders,
+        'stock_alerts': stock_alerts,
     }

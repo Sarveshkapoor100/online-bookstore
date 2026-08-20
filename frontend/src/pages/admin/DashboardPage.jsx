@@ -75,6 +75,56 @@ export default function DashboardPage() {
         </div>
       )}
 
+      {/* Stock Alerts */}
+      {stats?.stock_alerts && stats.stock_alerts.length > 0 && (
+        <div className="bg-white rounded-2xl shadow-sm border border-red-200 p-6 mb-8">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="p-2 bg-red-50 rounded-lg">
+              <svg className="w-6 h-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+              </svg>
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold text-surface-900">Stock Alerts</h2>
+              <p className="text-xs text-surface-500">{stats.stock_alerts.length} book(s) need attention</p>
+            </div>
+          </div>
+          <div className="space-y-3">
+            {stats.stock_alerts.map((book) => (
+              <div
+                key={book._id}
+                className={`flex items-center gap-4 p-3 rounded-xl border ${
+                  book.alert_type === 'out_of_stock'
+                    ? 'bg-red-50 border-red-200'
+                    : 'bg-amber-50 border-amber-200'
+                }`}
+              >
+                <img
+                  src={book.cover_image_url || '/placeholder.png'}
+                  alt={book.title}
+                  className="w-10 h-14 object-cover rounded-lg shadow-sm"
+                />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-surface-900 truncate">{book.title}</p>
+                  <p className="text-xs text-surface-500">{book.author}</p>
+                </div>
+                <span
+                  className={`text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap ${
+                    book.alert_type === 'out_of_stock'
+                      ? 'bg-red-500 text-white'
+                      : 'bg-amber-500 text-white'
+                  }`}
+                >
+                  {book.alert_type === 'out_of_stock'
+                    ? '❌ Out of Stock'
+                    : `⚠️ Only ${book.stock} left`}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Recent Orders */}
       <div className="bg-white rounded-2xl shadow-sm border border-surface-100 p-6">
         <h2 className="text-lg font-semibold text-surface-900 mb-4">Recent Orders</h2>
